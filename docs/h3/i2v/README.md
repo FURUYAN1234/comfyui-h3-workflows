@@ -9,7 +9,7 @@ One starting image plus instructions for movement. / 開始画像1枚と、ど�
 
 ## Download / 入手先
 
-[Download H3_Video_20261114072010_v1.2.2.zip / 動画3方式のZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/download/h3-split-20261114072010/H3_Video_20261114072010_v1.2.2.zip). This package contains T2V, I2V and Ref2V; open only **I2V_H3_T2V-I2V-Ref2V_4step_20261114065048_v1.2.2.json** for this task. MV and KomaOrbit are not included or required. / 3本セットの中から、今回は **I2V_H3_T2V-I2V-Ref2V_4step_20261114065048_v1.2.2.json** だけを開きます。MV・KomaOrbitは同梱せず、別途導入も不要です。
+[Download the repository ZIP / リポジトリのZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/archive/refs/heads/main.zip). Extract `comfyui-h3-workflows-main.zip` and open `workflows/I2V_H3_T2V-I2V-Ref2V_4step_20261114065048_v1.2.2.json` from the extracted folder. Use the matching nodes in the archive root under `custom_nodes/`; the other workflows are optional. / `comfyui-h3-workflows-main.zip` を展開し、展開先の `workflows/I2V_H3_T2V-I2V-Ref2V_4step_20261114065048_v1.2.2.json` を開きます。ルートの `custom_nodes/` から必要なノードを導入します。他のワークフローの導入は任意です。
 
 [Workflow JSON only / 導入済みの方向けJSON単体](https://raw.githubusercontent.com/FURUYAN1234/comfyui-h3-workflows/main/workflows/I2V_H3_T2V-I2V-Ref2V_4step_20261114065048_v1.2.2.json) · [Shared setup / 共通導入](https://github.com/FURUYAN1234/comfyui-h3-workflows/blob/main/docs/h3/SETUP.md)
 
@@ -17,7 +17,7 @@ One starting image plus instructions for movement. / 開始画像1枚と、ど�
 
 Use ComfyUI with H3 support, CUDA PyTorch, matching Triton, FFmpeg/ffprobe, H3’s four model files and LM Studio with a vision-capable model. Validation used WSL2 and RTX 5080 16GB; that is not a guaranteed minimum. / H3対応ComfyUI、CUDA版PyTorch、対応するTriton、FFmpeg／ffprobe、H3用4モデル、画像対応モデルを備えたLM Studioを使います。検証はWSL2・RTX 5080 16GBで、最低要件の保証ではありません。
 
-1. Extract the entire video ZIP and run `python -B verify_package.py`. / 動画ZIP全体を展開し、検査を実行します。
+1. Extract the repository ZIP and use the [shared setup](../SETUP.md) to verify the source manifest. / リポジトリZIPを展開し、[共通導入手順](../SETUP.md)でソースのチェックサムを照合します。 If using an independently built kit, run `python -B verify_package.py` from its extracted folder. / 個別ビルドのキットでは、展開先から `python -B verify_package.py` を実行します。
 2. Copy its five `custom_nodes/` folders directly into ComfyUI’s `custom_nodes/`; back up old same-named folders first. / 同梱5フォルダーをComfyUIの同名場所へ配置し、旧版は先に退避します。
 3. With ComfyUI’s Python, run `python -m pip install -r requirements.txt`. Obtain the four models listed in `models.json` separately. / ComfyUI用Pythonで依存ライブラリを入れ、`models.json`の4モデルを別途配置します。
 4. Configure LM Studio’s endpoint/model ID and local Whisper speech review, following the included `docs/h3/SETUP.md`. Restart ComfyUI. / 同梱の共通導入に従ってLM StudioとローカルWhisper音声検査を設定し、ComfyUIを再起動します。

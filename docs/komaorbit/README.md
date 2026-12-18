@@ -21,7 +21,7 @@ The recording shows horizontal and vertical orbiting with the mouse and wheel zo
 
 ## Download / 入手先
 
-Download the named **KomaOrbit_20261105183001.zip** asset from [the KomaOrbit release](https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/tag/komaorbit-20261105183001), then follow Installation below. This repository also distributes other H3 workflows; choose the KomaOrbit ZIP. / [KomaOrbitの配布ページ](https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/tag/komaorbit-20261105183001)で **KomaOrbit_20261105183001.zip** を取得し、下の導入手順へ進んでください。このリポジトリには別のH3ワークフローもあるため、KomaOrbitのZIPを選びます。
+[Download the repository ZIP / リポジトリのZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/archive/refs/heads/main.zip). Extract `comfyui-h3-workflows-main.zip` and use the workflow and installer in `comfyui-h3-workflows-main/docs/komaorbit/`. / `comfyui-h3-workflows-main.zip` を展開し、`comfyui-h3-workflows-main/docs/komaorbit/` のワークフローと導入スクリプトを使います。
 
 [Introduction / 紹介記事](https://note.com/happy_duck780/n/n3f68482d5edd) · [Usage page / 操作・導入ページ](https://furuyan1234.github.io/comfyui-h3-workflows/komaorbit/demo/) · [Model list / モデル一覧](models.json)
 
@@ -64,7 +64,7 @@ The hidden sides and surroundings are AI estimates. Face detail uses the source 
 
 Use the Python environment belonging to ComfyUI for every command. Activate its virtual environment first. / 以下はすべてComfyUI用のPythonで実行します。仮想環境の場合は先に有効化してください。
 
-1. Extract the named release ZIP and open a terminal in that folder. / Releaseの名前付きZIPを展開し、そのフォルダーでターミナルを開きます。
+1. Open a terminal in the extracted `comfyui-h3-workflows-main/docs/komaorbit/` folder. / 展開先の `comfyui-h3-workflows-main/docs/komaorbit/` でターミナルを開きます。
 2. Verify and install all three node packages. / 展開ファイルを検査し、3つのノードパッケージを導入します。
 
 ```sh

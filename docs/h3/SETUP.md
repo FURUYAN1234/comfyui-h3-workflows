@@ -5,34 +5,27 @@ Install this once for the H3 video set or MV. KomaOrbit uses its own instruction
 
 ## Installation / インストール
 
-### 1. Choose one package / 1. 必要なZIPを1つ選ぶ
+### 1. Download and choose a workflow / 1. ZIPを取得して方式を選ぶ
 
-Use **H3_Video_20261114072010_v1.2.2.zip** for T2V/I2V/Ref2V, or **H3_MV_20261114072010_v1.2.2.zip** for MV. Each is self-contained for its custom nodes; neither needs KomaOrbit or the other ZIP. / T2V・I2V・Ref2Vは **H3_Video_20261114072010_v1.2.2.zip**、MVは **H3_MV_20261114072010_v1.2.2.zip** を選びます。それぞれに必要なノードが入り、KomaOrbitやもう一方のZIPは不要です。
+[Download the repository ZIP / リポジトリのZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/archive/refs/heads/main.zip)
 
-[Named ZIP assets / 名前付きZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/tag/h3-split-20261114072010)
+Extract `comfyui-h3-workflows-main.zip` and open `comfyui-h3-workflows-main/`. Choose a T2V, I2V, Ref2V or MV JSON under `workflows/`. Before updating, back up existing same-named node folders outside ComfyUI. / `comfyui-h3-workflows-main.zip` を展開して `comfyui-h3-workflows-main/` を開き、`workflows/` からT2V、I2V、Ref2V、MVのいずれかのJSONを選びます。更新前には既存の同名ノードをComfyUIの外へ退避します。
 
-Extract the entire selected ZIP. Before updating, back up existing same-named node folders outside ComfyUI. / 選んだZIP全体を展開します。同名ノードの更新前には、既存フォルダーをComfyUIの外へ退避してください。
+### 2. Verify the extracted files / 2. 展開したファイルを検査する
 
-### 2. Verify the extracted package / 2. 展開した配布物を検査する
-
-Run the following command in the extracted directory. Models and a GPU are not required for this check. / 展開先で次を実行します。モデルやGPUは不要です。
+In the extracted repository folder, use Python to compare the files listed in `SHA256SUMS.json`. This requires neither model files nor a GPU. / 展開したリポジトリのフォルダーで、Pythonを使って `SHA256SUMS.json` の一覧にあるファイルを照合します。モデルやGPUは不要です。
 
 ```bash
-python -B verify_package.py
+python -B -c "import hashlib,json,pathlib,sys; manifest=json.loads(pathlib.Path('SHA256SUMS.json').read_text(encoding='utf-8')); bad=[name for name,digest in manifest.items() if not pathlib.Path(name).is_file() or hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!=digest]; print('SHA-256 mismatch: '+repr(bad) if bad else 'SHA-256 OK: '+str(len(manifest))+' files'); sys.exit(bool(bad))"
 ```
 
-If `python` is unavailable on Windows, use the command that matches your installed Python, such as `py -B verify_package.py`. A valid package finishes with: / Windowsで `python` が見つからない場合は、インストール済みのPythonに合わせて `py -B verify_package.py` などへ置き換えます。次の表示で終了すれば配布内容は正常です。
+Use `python3` on Linux or `py` on Windows if that is how Python is installed. / Linuxでは `python3`、Windowsでは `py` など、導入済みのPythonに合わせて実行します。
 
-```text
-Workflow OK: I2V
-Workflow OK: Ref2V
-Workflow OK: T2V
-Package checks passed.
-```
+For independently built release kits, use `python -B verify_package.py` from the extracted kit. The build tooling records these kits as `H3_Video_20261114072010_v1.2.2.zip` and `H3_MV_20261114072010_v1.2.2.zip`. The verifier reports each workflow and finishes with `Package checks passed.` / 個別ビルドの配布キットは、それぞれの展開先で `python -B verify_package.py` を実行します。ビルド手順での名称は `H3_Video_20261114072010_v1.2.2.zip` と `H3_MV_20261114072010_v1.2.2.zip` です。検査は各ワークフローの結果を出力し、`Package checks passed.` で終了します。
 
 ### 3. Install the included custom-node folders / 3. 同梱カスタムノードを配置する
 
-Copy all included folders under `custom_nodes/` in the extracted ZIP into ComfyUI's `custom_nodes/` directory. / 展開したZIPの `custom_nodes/` にある同梱フォルダーを、ComfyUI本体の `custom_nodes/` へコピーします。
+Copy the five shared folders, plus `comfyui-mv-workflow` for MV, from `custom_nodes/` in the extracted ZIP into ComfyUI's `custom_nodes/` directory. / 展開したZIPの `custom_nodes/` にある共通5フォルダーと、MV利用時は `comfyui-mv-workflow` を、ComfyUI本体の `custom_nodes/` へコピーします。
 
 ```text
 ComfyUI/
@@ -59,7 +52,7 @@ ComfyUI/custom_nodes/ComfyUI-H3-AudioRefine/ComfyUI-H3-AudioRefine/__init__.py
 ComfyUI/custom_nodes/ComfyUI-H3-AudioRefine/ComfyUI-H3-AudioRefine/__init__.py
 ```
 
-The four externally sourced packages are already included in the Release ZIP. Do not mix them with separately downloaded or older versions. / 外部由来の4パッケージもRelease ZIPに同梱済みです。別途取得した版や古い版と混在させないでください。
+The four externally sourced packages are already included in the ZIP. Do not mix them with separately downloaded or older versions. / 外部由来の4パッケージもZIPに同梱済みです。別途取得した版や古い版と混在させないでください。
 
 ### 4. Install the Python dependencies / 4. Python依存ライブラリを入れる
 
@@ -198,7 +191,7 @@ You do not need to expose the LM Studio port to the public internet. / 外部イ
 
 Speech review uses [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) in **Transformers format**, not GGUF. Put the model weights, `config.json`, `preprocessor_config.json`, tokenizer files, and related required files in the same folder. / 音声検査には、[Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo)の**Transformers形式**を使います。GGUF形式ではありません。モデル本体、`config.json`、`preprocessor_config.json`、トークナイザー関連ファイルを同じフォルダーへ置きます。
 
-In the extracted Release ZIP directory, run this with ComfyUI's Python: / 展開したRelease ZIPのフォルダーで、ComfyUIのPythonを使って次を実行します。
+In the extracted repository or built kit directory, run this with ComfyUI's Python: / 展開したリポジトリまたはビルド済みキットのフォルダーで、ComfyUIのPythonを使って次を実行します。
 
 
 ```bash

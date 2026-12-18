@@ -11,7 +11,7 @@ Provide a completed song, exact lyrics and a character sheet. This workflow gene
 
 ## Download / 入手先
 
-[Download H3_MV_20261114072010_v1.2.2.zip / MV専用ZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/download/h3-split-20261114072010/H3_MV_20261114072010_v1.2.2.zip). It contains only **MV_H3_YuE2-LMStudio_v1.2.2.json** and its six custom-node packages. The T2V/I2V/Ref2V and KomaOrbit packages are not required. / JSONは **MV_H3_YuE2-LMStudio_v1.2.2.json** の1本だけで、必要な6ノードパッケージを同梱します。動画3方式やKomaOrbitのZIPは不要です。
+[Download the repository ZIP / リポジトリのZIPを取得](https://github.com/FURUYAN1234/comfyui-h3-workflows/archive/refs/heads/main.zip). Extract `comfyui-h3-workflows-main.zip` and open `workflows/MV_H3_YuE2-LMStudio_v1.2.2.json` from the extracted folder. Use the matching nodes in the archive root under `custom_nodes/`; the other workflows are optional. / `comfyui-h3-workflows-main.zip` を展開し、展開先の `workflows/MV_H3_YuE2-LMStudio_v1.2.2.json` を開きます。ルートの `custom_nodes/` から必要なノードを導入します。他のワークフローの導入は任意です。
 
 [Workflow JSON only / 導入済みの方向けJSON単体](https://raw.githubusercontent.com/FURUYAN1234/comfyui-h3-workflows/main/workflows/MV_H3_YuE2-LMStudio_v1.2.2.json)
 
@@ -19,7 +19,7 @@ Provide a completed song, exact lyrics and a character sheet. This workflow gene
 
 H3-capable ComfyUI, CUDA PyTorch, matching Triton, FFmpeg/ffprobe, LM Studio with a vision model and H3’s four model files are required. Local Whisper in Transformers format provides subtitle alignment. WSL2 with RTX 5080 16GB was tested; native Windows GPU and macOS are unverified. / H3対応ComfyUI、CUDA版PyTorch、対応Triton、FFmpeg／ffprobe、画像対応LM Studio、H3用4モデルが必要です。字幕の時刻合わせはTransformers形式のローカルWhisperを使います。検証環境はWSL2・RTX 5080 16GBで、WindowsネイティブGPUとmacOSは未検証です。
 
-1. Extract the MV ZIP; run `python -B verify_package.py`. / MV専用ZIPを展開し、検査します。
+1. Extract the repository ZIP and use the [shared setup](../SETUP.md) to verify the source manifest. / リポジトリZIPを展開し、[共通導入手順](../SETUP.md)でソースのチェックサムを照合します。 If using an independently built kit, run `python -B verify_package.py` from its extracted folder. / 個別ビルドのキットでは、展開先から `python -B verify_package.py` を実行します。
 2. Copy its six custom-node folders into ComfyUI’s `custom_nodes/`, backing up old same-named folders first. / 同梱6フォルダーを配置します。同名の旧版は先にComfyUI外へ退避します。
 3. Use ComfyUI’s Python for `python -m pip install -r requirements.txt`. Obtain the four models in `models.json`. / ComfyUI用Pythonで依存ライブラリを入れ、モデル一覧の4ファイルを取得します。
 4. Follow the included `docs/h3/SETUP.md` for LM Studio and Whisper, then restart ComfyUI. / 同梱の共通導入でLM StudioとWhisperを設定し、再起動します。
@@ -34,7 +34,7 @@ Use a YuE2 v1.6.1 schema-v2 bundle for 1–12 characters with stable IDs. Views 
 
 ![MV layout reference, v1.2.0 / 配置の参考・v1.2.0画面](../../assets/workflow-mv-v1.2.0.png)
 
-1. In [ComfyUI-YuE2-Japanese v1.6.1](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese/releases/tag/v1.6.1), generate a song. The YuE2 final song-export node creates `ComfyUI/output/mv-assets/TITLE_TIMESTAMP_ID/` at the same time as the normal song folder. / [ComfyUI-YuE2-Japanese v1.6.1](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese/releases/tag/v1.6.1)で曲を生成します。通常の曲フォルダーと同じ実行で、YuE2の完成曲を書き出すノードが `ComfyUI/output/mv-assets/曲名_日時_ID/` を別途作ります。
+1. In [ComfyUI-YuE2-Japanese v1.6.1](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese), generate a song. The YuE2 final song-export node creates `ComfyUI/output/mv-assets/TITLE_TIMESTAMP_ID/` at the same time as the normal song folder. / [ComfyUI-YuE2-Japanese v1.6.1](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese)で曲を生成します。通常の曲フォルダーと同じ実行で、YuE2の完成曲を書き出すノードが `ComfyUI/output/mv-assets/曲名_日時_ID/` を別途作ります。
 2. Open `workflows/MV_H3_YuE2-LMStudio_v1.2.2.json`. Enter that relative folder as `mv-assets/TITLE_TIMESTAMP_ID`; an absolute path is not required. / `workflows/MV_H3_YuE2-LMStudio_v1.2.2.json` を開き、`mv-assets/曲名_日時_ID` の相対名を入力します。絶対パスは不要です。
 3. Upload one character sheet with the standard `LoadImage` node. Use a clean reference that shows the intended face, hair, body proportions, and clothing. / 標準 `LoadImage` へキャラクターシートを1枚アップロードします。顔・髪・体格・服装が分かる参照を使います。
 4. In the large Japanese direction field, describe the mood or write “お任せ”. The bundled rules ask LM Studio to retain the input's 2D anime, 3D, or live-action appearance and avoid unauthorized redesign. / 大きな日本語欄へMVの雰囲気を書くか「お任せ」と入力します。同梱ルールは入力が2Dアニメ・3D・実写のどれかを維持し、勝手な別デザイン化を避けるよう指示します。

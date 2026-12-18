@@ -22,8 +22,8 @@
 <header><p class="kicker">ComfyUI workflow · Local generation · v1.2.2</p>
 <h1>H3 MV</h1><p class="subtitle">完成した曲をミュージックビデオにする</p>
 <div class="summary"><p>完成音源、歌詞、キャラクター画像から、元曲と字幕を合わせたMVを作るComfyUIワークフロー。<br><span class="en" lang="en">Create a music video from a finished song, exact lyrics and a character sheet. The final export restores the original audio and can add timed subtitles.</span></p></div>
-<nav class="actions" aria-label="入手先と記事"><a href="https://github.com/FURUYAN1234/comfyui-h3-workflows/releases/download/h3-split-20261114072010/H3_MV_20261114072010_v1.2.2.zip">専用ZIPを取得 / Download</a><a href="https://github.com/FURUYAN1234/comfyui-h3-workflows/blob/main/docs/h3/mv/README.md">GitHubのREADME</a><a href="https://note.com/happy_duck780/n/ne8a84cb6db37">noteの解説記事</a></nav>
-<p class="file">H3_MV_20261114072010_v1.2.2.zip</p>
+<nav class="actions" aria-label="入手先と記事"><a href="https://github.com/FURUYAN1234/comfyui-h3-workflows/archive/refs/heads/main.zip">リポジトリZIPを取得 / Download repository ZIP</a><a href="https://github.com/FURUYAN1234/comfyui-h3-workflows">GitHubのREADME</a><a href="https://note.com/happy_duck780/n/ne8a84cb6db37">noteの解説記事</a></nav>
+<p class="file">comfyui-h3-workflows-main.zip</p>
 <figure><img class="cover" src="https://raw.githubusercontent.com/FURUYAN1234/comfyui-h3-workflows/main/docs/assets/h3/mv-cover.png" alt="H3 MVのnote見出し画像" width="1280" height="670"></figure></header>
 <section aria-labelledby="inputs"><h2 id="inputs">用意するもの / What to bring</h2><div class="choices">
 <article class="choice"><h3>完成音源 / Finished song</h3><p>YuE2などで用意した元曲を音源バンドルにします。<br><span class="en" lang="en">Prepare a bundle from the original song, for example a track made in YuE2.</span></p></article>
@@ -32,7 +32,7 @@
 </div><figure><img loading="lazy" src="https://raw.githubusercontent.com/FURUYAN1234/comfyui-h3-workflows/main/docs/assets/workflow-bridge-yue2-to-mv-v1.2.0.png" alt="作曲側の完成音源バンドルをMV側へ渡す流れ"><figcaption>作曲からMVへの引き継ぎ / Song-to-MV handoff</figcaption></figure></section>
 <section aria-labelledby="setup"><h2 id="setup">導入 / Setup</h2>
 <ol>
-<li>専用ZIPを展開し、<code>python -B verify_package.py</code>を実行します。<br><span class="en" lang="en">Extract the named ZIP and run the package verifier.</span></li>
+<li>リポジトリZIPを展開し、<a href="https://github.com/FURUYAN1234/comfyui-h3-workflows/blob/main/docs/h3/SETUP.md">共通導入手順</a>でSHA-256を照合します。<br><span class="en" lang="en">Extract the repository ZIP and verify SHA-256 using the shared setup guide.</span></li>
 <li>同梱の6フォルダーをComfyUIの<code>custom_nodes/</code>へ置き、ComfyUIのPythonへ<code>requirements.txt</code>の依存ライブラリを入れます。<br><span class="en" lang="en">Copy the 6 node folders into ComfyUI and install the requirements with its Python.</span></li>
 <li>指定のH3モデル4本、CUDAに対応するPyTorch・Triton、FFmpeg／ffprobe、LM Studioを準備します。字幕の時刻合わせにはWhisperを指定します。<br><span class="en" lang="en">Set up the four H3 model files, CUDA PyTorch and Triton, FFmpeg and LM Studio. Configure Whisper for subtitle alignment.</span></li>
 <li>ComfyUIを再起動し、ZIPの<code>workflows/</code>からMV用JSONを開きます。<br><span class="en" lang="en">Restart ComfyUI and open the MV workflow from the ZIP.</span></li>
